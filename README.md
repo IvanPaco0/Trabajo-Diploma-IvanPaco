@@ -85,4 +85,3 @@ El sistema está organizado en cinco capas:
 | LauraR | Recepcion2026 | Recepcionista |
 | DiegoI | Inventario2026 | Encargado de inventario |
 | SofiaS | Supervisor2026 | Supervisor |
-# AlejandriaLibros
