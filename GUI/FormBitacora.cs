@@ -10,11 +10,11 @@ using iText = iTextSharp.text;
 
 namespace GUI
 {
-    public partial class FormBitacora : Form,IObserver
+    public partial class FormBitacora : Form, IObserver
     {
         int posX, posY;
         bool arrastrando = false;
-        BitacoraBLL bll; 
+        BitacoraBLL bll;
         public FormBitacora()
         {
             InitializeComponent();
@@ -91,25 +91,18 @@ namespace GUI
                 foreach (var l in bll.ObtenerLogins())
                     cmbLogin.Items.Add(l);
 
+                cmbModulo.SelectedIndexChanged -= cmbModulo_SelectedIndexChanged;
+                cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
+                cmbModulo.DropDownWidth = 200;
                 cmbModulo.Items.Clear();
-                cmbModulo.Items.Add("Todos");
-                cmbModulo.Items.Add("Usuarios");
-                cmbModulo.Items.Add("Ventas");
-                cmbModulo.Items.Add("Compras");
-                cmbModulo.Items.Add("Maestro");
-                cmbModulo.Items.Add("Perfiles");
+                cmbModulo.Items.Add(CatalogoEventos.Todos);
+                foreach (string m in CatalogoEventos.Modulos())
+                    cmbModulo.Items.Add(m);
                 cmbModulo.SelectedIndex = 0;
+                cmbModulo.SelectedIndexChanged += cmbModulo_SelectedIndexChanged;
 
-                cmbEvento.Items.Clear();
-                cmbEvento.Items.Add("Login");
-                cmbEvento.Items.Add("Logout");
-                cmbEvento.Items.Add("Crear Usuario");
-                cmbEvento.Items.Add("Cambiar Clave");
-                cmbEvento.Items.Add("Bloquear Usuario");
-                cmbEvento.Items.Add("Generar Carrito");
-                cmbEvento.Items.Add("Generar Factura");
-                cmbEvento.Items.Add("Imprimir Factura");
-                cmbEvento.Items.Add("Eliminar Producto");
+                cmbEvento.DropDownWidth = 300;
+                CargarEventos(null);
 
                 cmbCriticidad.Items.Clear();
                 cmbCriticidad.Items.Add("Todos");
@@ -127,14 +120,28 @@ namespace GUI
             }
         }
 
+        private void CargarEventos(string modulo)
+        {
+            cmbEvento.Items.Clear();
+            foreach (string ev in CatalogoEventos.EventosDe(modulo))
+                cmbEvento.Items.Add(ev);
+            cmbEvento.SelectedIndex = -1;
+            cmbEvento.Text = string.Empty;
+        }
+
+        private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarEventos(cmbModulo.SelectedItem?.ToString());
+        }
+
         private void DtgvBitacora_SelectionChanged(object sender, EventArgs e)
         {
             if (dtgvBitacora.CurrentRow?.DataBoundItem is Bitacora b)
                 MostrarUsuario(b.Login);
         }
 
-       
-         private void ConfigurarDtgv()
+
+        private void ConfigurarDtgv()
         {
             dtgvBitacora.ReadOnly = true;
             dtgvBitacora.AllowUserToAddRows = false;
@@ -158,14 +165,14 @@ namespace GUI
             if (dtgvBitacora.Columns["HoraSolo"] != null)
                 dtgvBitacora.Columns["HoraSolo"].HeaderText = "Hora";
 
-       
+
             dtgvBitacora.Columns["Login"].DisplayIndex = 0;
             dtgvBitacora.Columns["FechaSolo"].DisplayIndex = 1;
             dtgvBitacora.Columns["HoraSolo"].DisplayIndex = 2;
             dtgvBitacora.Columns["Modulo"].DisplayIndex = 3;
             dtgvBitacora.Columns["Evento"].DisplayIndex = 4;
             dtgvBitacora.Columns["Criticidad"].DisplayIndex = 5;
-        
+
         }
         private void panel1_MouseUp(object sender, MouseEventArgs e)
         {
@@ -399,7 +406,7 @@ namespace GUI
 
         private void ValidarPermisos()
         {
-   
+
             Usuario usuarioActual = SessionManager.Instance.UsuarioActual();
 
             if (!usuarioActual.TienePermiso("Ver Bitacora"))

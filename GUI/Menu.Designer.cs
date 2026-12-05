@@ -34,31 +34,37 @@
             this.btnMaximizar = new System.Windows.Forms.PictureBox();
             this.btnMinimizar = new System.Windows.Forms.PictureBox();
             this.MenuVertical = new System.Windows.Forms.Panel();
-            this.panelUsuarioSubmenu = new System.Windows.Forms.Panel();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.btnCambiarIdioma = new System.Windows.Forms.Button();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnLogout = new System.Windows.Forms.Button();
-            this.btnCambiarClave = new System.Windows.Forms.Button();
-            this.btnReLogin = new System.Windows.Forms.Button();
-            this.btnUsuario = new System.Windows.Forms.Button();
-            this.btnMaestro = new System.Windows.Forms.Button();
+            this.btnAdmin = new System.Windows.Forms.Button();
             this.panelAdminSubmenu = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
+            this.btnUsuarios = new System.Windows.Forms.Button();
+            this.btnPerfiles = new System.Windows.Forms.Button();
             this.btnDigitoVerificador = new System.Windows.Forms.Button();
             this.btnBitacora = new System.Windows.Forms.Button();
-            this.btnRestore = new System.Windows.Forms.Button();
+            this.btnBitacoraCambios = new System.Windows.Forms.Button();
             this.btnBackUp = new System.Windows.Forms.Button();
-            this.btnPerfiles = new System.Windows.Forms.Button();
-            this.btnUsuarios = new System.Windows.Forms.Button();
-            this.btnAdmin = new System.Windows.Forms.Button();
+            this.btnRestore = new System.Windows.Forms.Button();
+            this.btnMaestro = new System.Windows.Forms.Button();
+            this.panelMaestroSubmenu = new System.Windows.Forms.Panel();
+            this.btnRegistrarSocio = new System.Windows.Forms.Button();
+            this.btnGestionInventario = new System.Windows.Forms.Button();
+            this.btnUsuario = new System.Windows.Forms.Button();
+            this.panelUsuarioSubmenu = new System.Windows.Forms.Panel();
+            this.btnCambiarClave = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.btnCambiarIdioma = new System.Windows.Forms.Button();
+            this.btnMembresias = new System.Windows.Forms.Button();
+            this.panelMembresiaSubmenu = new System.Windows.Forms.Panel();
+            this.btnRenovarMembresia = new System.Windows.Forms.Button();
+            this.btnInventario = new System.Windows.Forms.Button();
+            this.panelInventarioSubmenu = new System.Windows.Forms.Panel();
+            this.btnAuditoriaInventario = new System.Windows.Forms.Button();
+            this.btnReportes = new System.Windows.Forms.Button();
+            this.panelReportesSubmenu = new System.Windows.Forms.Panel();
+            this.btnReporteRFN1 = new System.Windows.Forms.Button();
+            this.btnReporteSocios = new System.Windows.Forms.Button();
+            this.btnAyuda = new System.Windows.Forms.Button();
+            this.panelAyudaSubmenu = new System.Windows.Forms.Panel();
+            this.btnManualUsuario = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panelContenedor = new System.Windows.Forms.Panel();
             this.BarraTitulo.SuspendLayout();
@@ -66,8 +72,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnMaximizar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnMinimizar)).BeginInit();
             this.MenuVertical.SuspendLayout();
-            this.panelUsuarioSubmenu.SuspendLayout();
             this.panelAdminSubmenu.SuspendLayout();
+            this.panelMaestroSubmenu.SuspendLayout();
+            this.panelUsuarioSubmenu.SuspendLayout();
+            this.panelMembresiaSubmenu.SuspendLayout();
+            this.panelInventarioSubmenu.SuspendLayout();
+            this.panelReportesSubmenu.SuspendLayout();
+            this.panelAyudaSubmenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -80,7 +91,7 @@
             this.BarraTitulo.Dock = System.Windows.Forms.DockStyle.Top;
             this.BarraTitulo.Location = new System.Drawing.Point(0, 0);
             this.BarraTitulo.Name = "BarraTitulo";
-            this.BarraTitulo.Size = new System.Drawing.Size(1037, 43);
+            this.BarraTitulo.Size = new System.Drawing.Size(1319, 43);
             this.BarraTitulo.TabIndex = 0;
             this.BarraTitulo.MouseDown += new System.Windows.Forms.MouseEventHandler(this.BarraTitulo_MouseDown);
             this.BarraTitulo.MouseMove += new System.Windows.Forms.MouseEventHandler(this.BarraTitulo_MouseMove);
@@ -91,7 +102,7 @@
             this.btnCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCerrar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCerrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCerrar.Image")));
-            this.btnCerrar.Location = new System.Drawing.Point(1009, 4);
+            this.btnCerrar.Location = new System.Drawing.Point(1291, 4);
             this.btnCerrar.Name = "btnCerrar";
             this.btnCerrar.Size = new System.Drawing.Size(25, 35);
             this.btnCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -104,7 +115,7 @@
             this.btnMaximizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMaximizar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMaximizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMaximizar.Image")));
-            this.btnMaximizar.Location = new System.Drawing.Point(978, 4);
+            this.btnMaximizar.Location = new System.Drawing.Point(1260, 4);
             this.btnMaximizar.Name = "btnMaximizar";
             this.btnMaximizar.Size = new System.Drawing.Size(25, 35);
             this.btnMaximizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -117,7 +128,7 @@
             this.btnMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMinimizar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(947, 4);
+            this.btnMinimizar.Location = new System.Drawing.Point(1229, 4);
             this.btnMinimizar.Name = "btnMinimizar";
             this.btnMinimizar.Size = new System.Drawing.Size(25, 35);
             this.btnMinimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -128,8 +139,17 @@
             // MenuVertical
             // 
             this.MenuVertical.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.MenuVertical.Controls.Add(this.panelAyudaSubmenu);
+            this.MenuVertical.Controls.Add(this.btnAyuda);
+            this.MenuVertical.Controls.Add(this.panelReportesSubmenu);
+            this.MenuVertical.Controls.Add(this.btnReportes);
+            this.MenuVertical.Controls.Add(this.panelInventarioSubmenu);
+            this.MenuVertical.Controls.Add(this.btnInventario);
+            this.MenuVertical.Controls.Add(this.panelMembresiaSubmenu);
+            this.MenuVertical.Controls.Add(this.btnMembresias);
             this.MenuVertical.Controls.Add(this.panelUsuarioSubmenu);
             this.MenuVertical.Controls.Add(this.btnUsuario);
+            this.MenuVertical.Controls.Add(this.panelMaestroSubmenu);
             this.MenuVertical.Controls.Add(this.btnMaestro);
             this.MenuVertical.Controls.Add(this.panelAdminSubmenu);
             this.MenuVertical.Controls.Add(this.btnAdmin);
@@ -137,320 +157,8 @@
             this.MenuVertical.Dock = System.Windows.Forms.DockStyle.Left;
             this.MenuVertical.Location = new System.Drawing.Point(0, 43);
             this.MenuVertical.Name = "MenuVertical";
-            this.MenuVertical.Size = new System.Drawing.Size(200, 615);
+            this.MenuVertical.Size = new System.Drawing.Size(200, 741);
             this.MenuVertical.TabIndex = 1;
-            // 
-            // panelUsuarioSubmenu
-            // 
-            this.panelUsuarioSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.panelUsuarioSubmenu.Controls.Add(this.panel10);
-            this.panelUsuarioSubmenu.Controls.Add(this.btnCambiarIdioma);
-            this.panelUsuarioSubmenu.Controls.Add(this.panel3);
-            this.panelUsuarioSubmenu.Controls.Add(this.panel2);
-            this.panelUsuarioSubmenu.Controls.Add(this.panel1);
-            this.panelUsuarioSubmenu.Controls.Add(this.btnLogout);
-            this.panelUsuarioSubmenu.Controls.Add(this.btnCambiarClave);
-            this.panelUsuarioSubmenu.Controls.Add(this.btnReLogin);
-            this.panelUsuarioSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelUsuarioSubmenu.Location = new System.Drawing.Point(0, 402);
-            this.panelUsuarioSubmenu.Name = "panelUsuarioSubmenu";
-            this.panelUsuarioSubmenu.Size = new System.Drawing.Size(200, 152);
-            this.panelUsuarioSubmenu.TabIndex = 5;
-            this.panelUsuarioSubmenu.Visible = false;
-            // 
-            // panel10
-            // 
-            this.panel10.BackColor = System.Drawing.Color.Maroon;
-            this.panel10.Location = new System.Drawing.Point(12, 105);
-            this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(5, 35);
-            this.panel10.TabIndex = 9;
-            // 
-            // btnCambiarIdioma
-            // 
-            this.btnCambiarIdioma.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnCambiarIdioma.FlatAppearance.BorderSize = 0;
-            this.btnCambiarIdioma.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnCambiarIdioma.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCambiarIdioma.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCambiarIdioma.ForeColor = System.Drawing.Color.White;
-            this.btnCambiarIdioma.Location = new System.Drawing.Point(0, 105);
-            this.btnCambiarIdioma.Name = "btnCambiarIdioma";
-            this.btnCambiarIdioma.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.btnCambiarIdioma.Size = new System.Drawing.Size(200, 35);
-            this.btnCambiarIdioma.TabIndex = 8;
-            this.btnCambiarIdioma.Text = "Cambiar idioma";
-            this.btnCambiarIdioma.UseVisualStyleBackColor = true;
-            this.btnCambiarIdioma.Click += new System.EventHandler(this.btnCambiarIdioma_Click);
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.Maroon;
-            this.panel3.Location = new System.Drawing.Point(12, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(5, 35);
-            this.panel3.TabIndex = 7;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.Maroon;
-            this.panel2.Location = new System.Drawing.Point(12, 70);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(5, 35);
-            this.panel2.TabIndex = 7;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Maroon;
-            this.panel1.Location = new System.Drawing.Point(12, 35);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(5, 35);
-            this.panel1.TabIndex = 6;
-            // 
-            // btnLogout
-            // 
-            this.btnLogout.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnLogout.FlatAppearance.BorderSize = 0;
-            this.btnLogout.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogout.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.Location = new System.Drawing.Point(0, 70);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(200, 35);
-            this.btnLogout.TabIndex = 2;
-            this.btnLogout.Text = "Logout";
-            this.btnLogout.UseVisualStyleBackColor = true;
-            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // btnCambiarClave
-            // 
-            this.btnCambiarClave.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnCambiarClave.FlatAppearance.BorderSize = 0;
-            this.btnCambiarClave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnCambiarClave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCambiarClave.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCambiarClave.ForeColor = System.Drawing.Color.White;
-            this.btnCambiarClave.Location = new System.Drawing.Point(0, 35);
-            this.btnCambiarClave.Name = "btnCambiarClave";
-            this.btnCambiarClave.Size = new System.Drawing.Size(200, 35);
-            this.btnCambiarClave.TabIndex = 1;
-            this.btnCambiarClave.Text = "Cambiar clave";
-            this.btnCambiarClave.UseVisualStyleBackColor = true;
-            this.btnCambiarClave.Click += new System.EventHandler(this.btnCambiarClave_Click);
-            // 
-            // btnReLogin
-            // 
-            this.btnReLogin.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnReLogin.FlatAppearance.BorderSize = 0;
-            this.btnReLogin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnReLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReLogin.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReLogin.ForeColor = System.Drawing.Color.White;
-            this.btnReLogin.Location = new System.Drawing.Point(0, 0);
-            this.btnReLogin.Name = "btnReLogin";
-            this.btnReLogin.Size = new System.Drawing.Size(200, 35);
-            this.btnReLogin.TabIndex = 0;
-            this.btnReLogin.Text = "Re_Login";
-            this.btnReLogin.UseVisualStyleBackColor = true;
-            this.btnReLogin.Click += new System.EventHandler(this.btnReLogin_Click);
-            // 
-            // btnUsuario
-            // 
-            this.btnUsuario.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnUsuario.FlatAppearance.BorderSize = 0;
-            this.btnUsuario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
-            this.btnUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUsuario.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUsuario.ForeColor = System.Drawing.Color.White;
-            this.btnUsuario.Location = new System.Drawing.Point(0, 367);
-            this.btnUsuario.Name = "btnUsuario";
-            this.btnUsuario.Size = new System.Drawing.Size(200, 35);
-            this.btnUsuario.TabIndex = 4;
-            this.btnUsuario.Text = "Usuario";
-            this.btnUsuario.UseVisualStyleBackColor = true;
-            this.btnUsuario.Click += new System.EventHandler(this.btnUsuario_Click_1);
-            // 
-            // btnMaestro
-            // 
-            this.btnMaestro.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMaestro.FlatAppearance.BorderSize = 0;
-            this.btnMaestro.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
-            this.btnMaestro.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMaestro.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMaestro.ForeColor = System.Drawing.Color.White;
-            this.btnMaestro.Location = new System.Drawing.Point(0, 332);
-            this.btnMaestro.Name = "btnMaestro";
-            this.btnMaestro.Size = new System.Drawing.Size(200, 35);
-            this.btnMaestro.TabIndex = 3;
-            this.btnMaestro.Text = "Maestros";
-            this.btnMaestro.UseVisualStyleBackColor = true;
-            // 
-            // panelAdminSubmenu
-            // 
-            this.panelAdminSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.panelAdminSubmenu.Controls.Add(this.panel9);
-            this.panelAdminSubmenu.Controls.Add(this.panel8);
-            this.panelAdminSubmenu.Controls.Add(this.panel7);
-            this.panelAdminSubmenu.Controls.Add(this.panel6);
-            this.panelAdminSubmenu.Controls.Add(this.panel5);
-            this.panelAdminSubmenu.Controls.Add(this.panel4);
-            this.panelAdminSubmenu.Controls.Add(this.btnDigitoVerificador);
-            this.panelAdminSubmenu.Controls.Add(this.btnBitacora);
-            this.panelAdminSubmenu.Controls.Add(this.btnRestore);
-            this.panelAdminSubmenu.Controls.Add(this.btnBackUp);
-            this.panelAdminSubmenu.Controls.Add(this.btnPerfiles);
-            this.panelAdminSubmenu.Controls.Add(this.btnUsuarios);
-            this.panelAdminSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelAdminSubmenu.Location = new System.Drawing.Point(0, 114);
-            this.panelAdminSubmenu.Name = "panelAdminSubmenu";
-            this.panelAdminSubmenu.Size = new System.Drawing.Size(200, 218);
-            this.panelAdminSubmenu.TabIndex = 2;
-            this.panelAdminSubmenu.Visible = false;
-            // 
-            // panel9
-            // 
-            this.panel9.BackColor = System.Drawing.Color.Maroon;
-            this.panel9.Location = new System.Drawing.Point(12, 70);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(5, 35);
-            this.panel9.TabIndex = 7;
-            // 
-            // panel8
-            // 
-            this.panel8.BackColor = System.Drawing.Color.Maroon;
-            this.panel8.Location = new System.Drawing.Point(12, 105);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(5, 35);
-            this.panel8.TabIndex = 7;
-            // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.Maroon;
-            this.panel7.Location = new System.Drawing.Point(12, 140);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(5, 35);
-            this.panel7.TabIndex = 7;
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.Maroon;
-            this.panel6.Location = new System.Drawing.Point(12, 175);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(5, 35);
-            this.panel6.TabIndex = 7;
-            // 
-            // panel5
-            // 
-            this.panel5.BackColor = System.Drawing.Color.Maroon;
-            this.panel5.Location = new System.Drawing.Point(12, 35);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(5, 35);
-            this.panel5.TabIndex = 7;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.Maroon;
-            this.panel4.Location = new System.Drawing.Point(12, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(5, 35);
-            this.panel4.TabIndex = 7;
-            // 
-            // btnDigitoVerificador
-            // 
-            this.btnDigitoVerificador.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnDigitoVerificador.FlatAppearance.BorderSize = 0;
-            this.btnDigitoVerificador.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnDigitoVerificador.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDigitoVerificador.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDigitoVerificador.ForeColor = System.Drawing.Color.White;
-            this.btnDigitoVerificador.Location = new System.Drawing.Point(0, 175);
-            this.btnDigitoVerificador.Name = "btnDigitoVerificador";
-            this.btnDigitoVerificador.Size = new System.Drawing.Size(200, 35);
-            this.btnDigitoVerificador.TabIndex = 5;
-            this.btnDigitoVerificador.Text = "Dig. Ver.";
-            this.btnDigitoVerificador.UseVisualStyleBackColor = true;
-            this.btnDigitoVerificador.Click += new System.EventHandler(this.btnDigitoVerificador_Click);
-            // 
-            // btnBitacora
-            // 
-            this.btnBitacora.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnBitacora.FlatAppearance.BorderSize = 0;
-            this.btnBitacora.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnBitacora.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBitacora.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBitacora.ForeColor = System.Drawing.Color.White;
-            this.btnBitacora.Location = new System.Drawing.Point(0, 140);
-            this.btnBitacora.Name = "btnBitacora";
-            this.btnBitacora.Size = new System.Drawing.Size(200, 35);
-            this.btnBitacora.TabIndex = 4;
-            this.btnBitacora.Text = "Bitacora";
-            this.btnBitacora.UseVisualStyleBackColor = true;
-            this.btnBitacora.Click += new System.EventHandler(this.btnBitacora_Click);
-            // 
-            // btnRestore
-            // 
-            this.btnRestore.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnRestore.FlatAppearance.BorderSize = 0;
-            this.btnRestore.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnRestore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRestore.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRestore.ForeColor = System.Drawing.Color.White;
-            this.btnRestore.Location = new System.Drawing.Point(0, 105);
-            this.btnRestore.Name = "btnRestore";
-            this.btnRestore.Size = new System.Drawing.Size(200, 35);
-            this.btnRestore.TabIndex = 3;
-            this.btnRestore.Text = "Restore";
-            this.btnRestore.UseVisualStyleBackColor = true;
-            this.btnRestore.Click += new System.EventHandler(this.btnRestore_Click);
-            // 
-            // btnBackUp
-            // 
-            this.btnBackUp.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnBackUp.FlatAppearance.BorderSize = 0;
-            this.btnBackUp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnBackUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBackUp.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBackUp.ForeColor = System.Drawing.Color.White;
-            this.btnBackUp.Location = new System.Drawing.Point(0, 70);
-            this.btnBackUp.Name = "btnBackUp";
-            this.btnBackUp.Size = new System.Drawing.Size(200, 35);
-            this.btnBackUp.TabIndex = 2;
-            this.btnBackUp.Text = "Backup";
-            this.btnBackUp.UseVisualStyleBackColor = true;
-            this.btnBackUp.Click += new System.EventHandler(this.btnBackUp_Click);
-            // 
-            // btnPerfiles
-            // 
-            this.btnPerfiles.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnPerfiles.FlatAppearance.BorderSize = 0;
-            this.btnPerfiles.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnPerfiles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPerfiles.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPerfiles.ForeColor = System.Drawing.Color.White;
-            this.btnPerfiles.Location = new System.Drawing.Point(0, 35);
-            this.btnPerfiles.Name = "btnPerfiles";
-            this.btnPerfiles.Size = new System.Drawing.Size(200, 35);
-            this.btnPerfiles.TabIndex = 1;
-            this.btnPerfiles.Text = "Perfiles";
-            this.btnPerfiles.UseVisualStyleBackColor = true;
-            this.btnPerfiles.Click += new System.EventHandler(this.btnPerfiles_Click);
-            // 
-            // btnUsuarios
-            // 
-            this.btnUsuarios.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnUsuarios.FlatAppearance.BorderSize = 0;
-            this.btnUsuarios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUsuarios.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUsuarios.ForeColor = System.Drawing.Color.White;
-            this.btnUsuarios.Location = new System.Drawing.Point(0, 0);
-            this.btnUsuarios.Name = "btnUsuarios";
-            this.btnUsuarios.Size = new System.Drawing.Size(200, 35);
-            this.btnUsuarios.TabIndex = 0;
-            this.btnUsuarios.Text = "Usuarios";
-            this.btnUsuarios.UseVisualStyleBackColor = true;
-            this.btnUsuarios.Click += new System.EventHandler(this.btnUsuarios_Click);
             // 
             // btnAdmin
             // 
@@ -464,9 +172,464 @@
             this.btnAdmin.Name = "btnAdmin";
             this.btnAdmin.Size = new System.Drawing.Size(200, 35);
             this.btnAdmin.TabIndex = 1;
-            this.btnAdmin.Text = "Admin";
+            this.btnAdmin.Text = "ADMIN";
             this.btnAdmin.UseVisualStyleBackColor = true;
-            this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click_1);
+            this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click);
+            // 
+            // panelAdminSubmenu
+            // 
+            this.panelAdminSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelAdminSubmenu.Controls.Add(this.btnRestore);
+            this.panelAdminSubmenu.Controls.Add(this.btnBackUp);
+            this.panelAdminSubmenu.Controls.Add(this.btnBitacora);
+            this.panelAdminSubmenu.Controls.Add(this.btnDigitoVerificador);
+            this.panelAdminSubmenu.Controls.Add(this.btnPerfiles);
+            this.panelAdminSubmenu.Controls.Add(this.btnUsuarios);
+            this.panelAdminSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelAdminSubmenu.Location = new System.Drawing.Point(0, 114);
+            this.panelAdminSubmenu.Name = "panelAdminSubmenu";
+            this.panelAdminSubmenu.Size = new System.Drawing.Size(200, 210);
+            this.panelAdminSubmenu.TabIndex = 2;
+            this.panelAdminSubmenu.Visible = false;
+            // 
+            // btnUsuarios
+            // 
+            this.btnUsuarios.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnUsuarios.FlatAppearance.BorderSize = 0;
+            this.btnUsuarios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUsuarios.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUsuarios.ForeColor = System.Drawing.Color.White;
+            this.btnUsuarios.Location = new System.Drawing.Point(0, 0);
+            this.btnUsuarios.Name = "btnUsuarios";
+            this.btnUsuarios.Size = new System.Drawing.Size(200, 35);
+            this.btnUsuarios.TabIndex = 0;
+            this.btnUsuarios.Text = "Gestión de usuarios";
+            this.btnUsuarios.UseVisualStyleBackColor = true;
+            this.btnUsuarios.Click += new System.EventHandler(this.btnUsuarios_Click);
+            // 
+            // btnPerfiles
+            // 
+            this.btnPerfiles.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnPerfiles.FlatAppearance.BorderSize = 0;
+            this.btnPerfiles.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnPerfiles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPerfiles.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPerfiles.ForeColor = System.Drawing.Color.White;
+            this.btnPerfiles.Location = new System.Drawing.Point(0, 35);
+            this.btnPerfiles.Name = "btnPerfiles";
+            this.btnPerfiles.Size = new System.Drawing.Size(200, 35);
+            this.btnPerfiles.TabIndex = 1;
+            this.btnPerfiles.Text = "Gestión de perfiles";
+            this.btnPerfiles.UseVisualStyleBackColor = true;
+            this.btnPerfiles.Click += new System.EventHandler(this.btnPerfiles_Click);
+            // 
+            // btnDigitoVerificador
+            // 
+            this.btnDigitoVerificador.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnDigitoVerificador.FlatAppearance.BorderSize = 0;
+            this.btnDigitoVerificador.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnDigitoVerificador.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDigitoVerificador.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDigitoVerificador.ForeColor = System.Drawing.Color.White;
+            this.btnDigitoVerificador.Location = new System.Drawing.Point(0, 70);
+            this.btnDigitoVerificador.Name = "btnDigitoVerificador";
+            this.btnDigitoVerificador.Size = new System.Drawing.Size(200, 35);
+            this.btnDigitoVerificador.TabIndex = 2;
+            this.btnDigitoVerificador.Text = "Dígitos verificadores";
+            this.btnDigitoVerificador.UseVisualStyleBackColor = true;
+            this.btnDigitoVerificador.Click += new System.EventHandler(this.btnDigitoVerificador_Click);
+            // 
+            // btnBitacoraCambios
+            // 
+            this.btnBitacoraCambios.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnBitacoraCambios.FlatAppearance.BorderSize = 0;
+            this.btnBitacoraCambios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnBitacoraCambios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBitacoraCambios.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBitacoraCambios.ForeColor = System.Drawing.Color.White;
+            this.btnBitacoraCambios.Location = new System.Drawing.Point(0, 70);
+            this.btnBitacoraCambios.Name = "btnBitacoraCambios";
+            this.btnBitacoraCambios.Size = new System.Drawing.Size(200, 35);
+            this.btnBitacoraCambios.TabIndex = 6;
+            this.btnBitacoraCambios.Text = "Cambios de socios";
+            this.btnBitacoraCambios.UseVisualStyleBackColor = true;
+            this.btnBitacoraCambios.Click += new System.EventHandler(this.btnBitacoraCambios_Click);
+            // 
+            // btnBitacora
+            // 
+            this.btnBitacora.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnBitacora.FlatAppearance.BorderSize = 0;
+            this.btnBitacora.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnBitacora.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBitacora.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBitacora.ForeColor = System.Drawing.Color.White;
+            this.btnBitacora.Location = new System.Drawing.Point(0, 105);
+            this.btnBitacora.Name = "btnBitacora";
+            this.btnBitacora.Size = new System.Drawing.Size(200, 35);
+            this.btnBitacora.TabIndex = 3;
+            this.btnBitacora.Text = "Eventos (bitácora)";
+            this.btnBitacora.UseVisualStyleBackColor = true;
+            this.btnBitacora.Click += new System.EventHandler(this.btnBitacora_Click);
+            // 
+            // btnBackUp
+            // 
+            this.btnBackUp.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnBackUp.FlatAppearance.BorderSize = 0;
+            this.btnBackUp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnBackUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBackUp.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBackUp.ForeColor = System.Drawing.Color.White;
+            this.btnBackUp.Location = new System.Drawing.Point(0, 140);
+            this.btnBackUp.Name = "btnBackUp";
+            this.btnBackUp.Size = new System.Drawing.Size(200, 35);
+            this.btnBackUp.TabIndex = 4;
+            this.btnBackUp.Text = "Backup";
+            this.btnBackUp.UseVisualStyleBackColor = true;
+            this.btnBackUp.Click += new System.EventHandler(this.btnBackUp_Click);
+            // 
+            // btnRestore
+            // 
+            this.btnRestore.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnRestore.FlatAppearance.BorderSize = 0;
+            this.btnRestore.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnRestore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRestore.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRestore.ForeColor = System.Drawing.Color.White;
+            this.btnRestore.Location = new System.Drawing.Point(0, 175);
+            this.btnRestore.Name = "btnRestore";
+            this.btnRestore.Size = new System.Drawing.Size(200, 35);
+            this.btnRestore.TabIndex = 5;
+            this.btnRestore.Text = "Restore";
+            this.btnRestore.UseVisualStyleBackColor = true;
+            this.btnRestore.Click += new System.EventHandler(this.btnRestore_Click);
+            // 
+            // btnMaestro
+            // 
+            this.btnMaestro.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnMaestro.FlatAppearance.BorderSize = 0;
+            this.btnMaestro.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnMaestro.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMaestro.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMaestro.ForeColor = System.Drawing.Color.White;
+            this.btnMaestro.Location = new System.Drawing.Point(0, 114);
+            this.btnMaestro.Name = "btnMaestro";
+            this.btnMaestro.Size = new System.Drawing.Size(200, 35);
+            this.btnMaestro.TabIndex = 3;
+            this.btnMaestro.Text = "MAESTROS";
+            this.btnMaestro.UseVisualStyleBackColor = true;
+            this.btnMaestro.Click += new System.EventHandler(this.btnMaestro_Click);
+            // 
+            // panelMaestroSubmenu
+            // 
+            this.panelMaestroSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelMaestroSubmenu.Controls.Add(this.btnBitacoraCambios);
+            this.panelMaestroSubmenu.Controls.Add(this.btnGestionInventario);
+            this.panelMaestroSubmenu.Controls.Add(this.btnRegistrarSocio);
+            this.panelMaestroSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelMaestroSubmenu.Location = new System.Drawing.Point(0, 149);
+            this.panelMaestroSubmenu.Name = "panelMaestroSubmenu";
+            this.panelMaestroSubmenu.Size = new System.Drawing.Size(200, 105);
+            this.panelMaestroSubmenu.TabIndex = 4;
+            this.panelMaestroSubmenu.Visible = false;
+            // 
+            // btnRegistrarSocio
+            // 
+            this.btnRegistrarSocio.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnRegistrarSocio.FlatAppearance.BorderSize = 0;
+            this.btnRegistrarSocio.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnRegistrarSocio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegistrarSocio.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRegistrarSocio.ForeColor = System.Drawing.Color.White;
+            this.btnRegistrarSocio.Location = new System.Drawing.Point(0, 0);
+            this.btnRegistrarSocio.Name = "btnRegistrarSocio";
+            this.btnRegistrarSocio.Size = new System.Drawing.Size(200, 35);
+            this.btnRegistrarSocio.TabIndex = 0;
+            this.btnRegistrarSocio.Text = "Socios";
+            this.btnRegistrarSocio.UseVisualStyleBackColor = true;
+            this.btnRegistrarSocio.Click += new System.EventHandler(this.btnRegistrarSocio_Click);
+            // 
+            // btnGestionInventario
+            // 
+            this.btnGestionInventario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnGestionInventario.FlatAppearance.BorderSize = 0;
+            this.btnGestionInventario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnGestionInventario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGestionInventario.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGestionInventario.ForeColor = System.Drawing.Color.White;
+            this.btnGestionInventario.Location = new System.Drawing.Point(0, 35);
+            this.btnGestionInventario.Name = "btnGestionInventario";
+            this.btnGestionInventario.Size = new System.Drawing.Size(200, 35);
+            this.btnGestionInventario.TabIndex = 1;
+            this.btnGestionInventario.Text = "Ejemplares";
+            this.btnGestionInventario.UseVisualStyleBackColor = true;
+            this.btnGestionInventario.Click += new System.EventHandler(this.btnGestionInventario_Click);
+            // 
+            // btnUsuario
+            // 
+            this.btnUsuario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnUsuario.FlatAppearance.BorderSize = 0;
+            this.btnUsuario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUsuario.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUsuario.ForeColor = System.Drawing.Color.White;
+            this.btnUsuario.Location = new System.Drawing.Point(0, 149);
+            this.btnUsuario.Name = "btnUsuario";
+            this.btnUsuario.Size = new System.Drawing.Size(200, 35);
+            this.btnUsuario.TabIndex = 5;
+            this.btnUsuario.Text = "USUARIO";
+            this.btnUsuario.UseVisualStyleBackColor = true;
+            this.btnUsuario.Click += new System.EventHandler(this.btnUsuario_Click);
+            // 
+            // panelUsuarioSubmenu
+            // 
+            this.panelUsuarioSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelUsuarioSubmenu.Controls.Add(this.btnCambiarIdioma);
+            this.panelUsuarioSubmenu.Controls.Add(this.btnLogout);
+            this.panelUsuarioSubmenu.Controls.Add(this.btnCambiarClave);
+            this.panelUsuarioSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelUsuarioSubmenu.Location = new System.Drawing.Point(0, 184);
+            this.panelUsuarioSubmenu.Name = "panelUsuarioSubmenu";
+            this.panelUsuarioSubmenu.Size = new System.Drawing.Size(200, 105);
+            this.panelUsuarioSubmenu.TabIndex = 6;
+            this.panelUsuarioSubmenu.Visible = false;
+            // 
+            // btnCambiarClave
+            // 
+            this.btnCambiarClave.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnCambiarClave.FlatAppearance.BorderSize = 0;
+            this.btnCambiarClave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnCambiarClave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCambiarClave.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCambiarClave.ForeColor = System.Drawing.Color.White;
+            this.btnCambiarClave.Location = new System.Drawing.Point(0, 0);
+            this.btnCambiarClave.Name = "btnCambiarClave";
+            this.btnCambiarClave.Size = new System.Drawing.Size(200, 35);
+            this.btnCambiarClave.TabIndex = 0;
+            this.btnCambiarClave.Text = "Cambiar clave";
+            this.btnCambiarClave.UseVisualStyleBackColor = true;
+            this.btnCambiarClave.Click += new System.EventHandler(this.btnCambiarClave_Click);
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogout.ForeColor = System.Drawing.Color.White;
+            this.btnLogout.Location = new System.Drawing.Point(0, 35);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(200, 35);
+            this.btnLogout.TabIndex = 1;
+            this.btnLogout.Text = "Logout";
+            this.btnLogout.UseVisualStyleBackColor = true;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // btnCambiarIdioma
+            // 
+            this.btnCambiarIdioma.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnCambiarIdioma.FlatAppearance.BorderSize = 0;
+            this.btnCambiarIdioma.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnCambiarIdioma.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCambiarIdioma.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCambiarIdioma.ForeColor = System.Drawing.Color.White;
+            this.btnCambiarIdioma.Location = new System.Drawing.Point(0, 70);
+            this.btnCambiarIdioma.Name = "btnCambiarIdioma";
+            this.btnCambiarIdioma.Size = new System.Drawing.Size(200, 35);
+            this.btnCambiarIdioma.TabIndex = 2;
+            this.btnCambiarIdioma.Text = "Cambiar idioma";
+            this.btnCambiarIdioma.UseVisualStyleBackColor = true;
+            this.btnCambiarIdioma.Click += new System.EventHandler(this.btnCambiarIdioma_Click);
+            // 
+            // btnMembresias
+            // 
+            this.btnMembresias.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnMembresias.FlatAppearance.BorderSize = 0;
+            this.btnMembresias.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnMembresias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMembresias.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMembresias.ForeColor = System.Drawing.Color.White;
+            this.btnMembresias.Location = new System.Drawing.Point(0, 184);
+            this.btnMembresias.Name = "btnMembresias";
+            this.btnMembresias.Size = new System.Drawing.Size(200, 35);
+            this.btnMembresias.TabIndex = 7;
+            this.btnMembresias.Text = "MEMBRESÍAS";
+            this.btnMembresias.UseVisualStyleBackColor = true;
+            this.btnMembresias.Click += new System.EventHandler(this.btnMembresias_Click);
+            // 
+            // panelMembresiaSubmenu
+            // 
+            this.panelMembresiaSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelMembresiaSubmenu.Controls.Add(this.btnRenovarMembresia);
+            this.panelMembresiaSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelMembresiaSubmenu.Location = new System.Drawing.Point(0, 219);
+            this.panelMembresiaSubmenu.Name = "panelMembresiaSubmenu";
+            this.panelMembresiaSubmenu.Size = new System.Drawing.Size(200, 35);
+            this.panelMembresiaSubmenu.TabIndex = 8;
+            this.panelMembresiaSubmenu.Visible = false;
+            // 
+            // btnRenovarMembresia
+            // 
+            this.btnRenovarMembresia.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnRenovarMembresia.FlatAppearance.BorderSize = 0;
+            this.btnRenovarMembresia.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnRenovarMembresia.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRenovarMembresia.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRenovarMembresia.ForeColor = System.Drawing.Color.White;
+            this.btnRenovarMembresia.Location = new System.Drawing.Point(0, 0);
+            this.btnRenovarMembresia.Name = "btnRenovarMembresia";
+            this.btnRenovarMembresia.Size = new System.Drawing.Size(200, 35);
+            this.btnRenovarMembresia.TabIndex = 0;
+            this.btnRenovarMembresia.Text = "Renovar membresía";
+            this.btnRenovarMembresia.UseVisualStyleBackColor = true;
+            this.btnRenovarMembresia.Click += new System.EventHandler(this.btnRenovarMembresia_Click);
+            // 
+            // btnInventario
+            // 
+            this.btnInventario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnInventario.FlatAppearance.BorderSize = 0;
+            this.btnInventario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnInventario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInventario.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInventario.ForeColor = System.Drawing.Color.White;
+            this.btnInventario.Location = new System.Drawing.Point(0, 219);
+            this.btnInventario.Name = "btnInventario";
+            this.btnInventario.Size = new System.Drawing.Size(200, 35);
+            this.btnInventario.TabIndex = 9;
+            this.btnInventario.Text = "INVENTARIO";
+            this.btnInventario.UseVisualStyleBackColor = true;
+            this.btnInventario.Click += new System.EventHandler(this.btnInventario_Click);
+            // 
+            // panelInventarioSubmenu
+            // 
+            this.panelInventarioSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelInventarioSubmenu.Controls.Add(this.btnAuditoriaInventario);
+            this.panelInventarioSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelInventarioSubmenu.Location = new System.Drawing.Point(0, 254);
+            this.panelInventarioSubmenu.Name = "panelInventarioSubmenu";
+            this.panelInventarioSubmenu.Size = new System.Drawing.Size(200, 35);
+            this.panelInventarioSubmenu.TabIndex = 10;
+            this.panelInventarioSubmenu.Visible = false;
+            // 
+            // btnAuditoriaInventario
+            // 
+            this.btnAuditoriaInventario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnAuditoriaInventario.FlatAppearance.BorderSize = 0;
+            this.btnAuditoriaInventario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnAuditoriaInventario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAuditoriaInventario.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAuditoriaInventario.ForeColor = System.Drawing.Color.White;
+            this.btnAuditoriaInventario.Location = new System.Drawing.Point(0, 0);
+            this.btnAuditoriaInventario.Name = "btnAuditoriaInventario";
+            this.btnAuditoriaInventario.Size = new System.Drawing.Size(200, 35);
+            this.btnAuditoriaInventario.TabIndex = 0;
+            this.btnAuditoriaInventario.Text = "Auditoría de inventario";
+            this.btnAuditoriaInventario.UseVisualStyleBackColor = true;
+            this.btnAuditoriaInventario.Click += new System.EventHandler(this.btnAuditoriaInventario_Click);
+            // 
+            // btnReportes
+            // 
+            this.btnReportes.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnReportes.FlatAppearance.BorderSize = 0;
+            this.btnReportes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnReportes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReportes.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReportes.ForeColor = System.Drawing.Color.White;
+            this.btnReportes.Location = new System.Drawing.Point(0, 254);
+            this.btnReportes.Name = "btnReportes";
+            this.btnReportes.Size = new System.Drawing.Size(200, 35);
+            this.btnReportes.TabIndex = 11;
+            this.btnReportes.Text = "REPORTES";
+            this.btnReportes.UseVisualStyleBackColor = true;
+            this.btnReportes.Click += new System.EventHandler(this.btnReportes_Click);
+            // 
+            // panelReportesSubmenu
+            // 
+            this.panelReportesSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelReportesSubmenu.Controls.Add(this.btnReporteSocios);
+            this.panelReportesSubmenu.Controls.Add(this.btnReporteRFN1);
+            this.panelReportesSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelReportesSubmenu.Location = new System.Drawing.Point(0, 289);
+            this.panelReportesSubmenu.Name = "panelReportesSubmenu";
+            this.panelReportesSubmenu.Size = new System.Drawing.Size(200, 70);
+            this.panelReportesSubmenu.TabIndex = 12;
+            this.panelReportesSubmenu.Visible = false;
+            // 
+            // btnReporteSocios
+            // 
+            this.btnReporteSocios.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnReporteSocios.FlatAppearance.BorderSize = 0;
+            this.btnReporteSocios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnReporteSocios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReporteSocios.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReporteSocios.ForeColor = System.Drawing.Color.White;
+            this.btnReporteSocios.Location = new System.Drawing.Point(0, 35);
+            this.btnReporteSocios.Name = "btnReporteSocios";
+            this.btnReporteSocios.Size = new System.Drawing.Size(200, 35);
+            this.btnReporteSocios.TabIndex = 2;
+            this.btnReporteSocios.Text = "Reporte de socios";
+            this.btnReporteSocios.UseVisualStyleBackColor = true;
+            this.btnReporteSocios.Click += new System.EventHandler(this.btnReporteSocios_Click);
+            // 
+            // btnReporteRFN1
+            // 
+            this.btnReporteRFN1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnReporteRFN1.FlatAppearance.BorderSize = 0;
+            this.btnReporteRFN1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnReporteRFN1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReporteRFN1.Font = new System.Drawing.Font("Century Gothic", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReporteRFN1.ForeColor = System.Drawing.Color.White;
+            this.btnReporteRFN1.Location = new System.Drawing.Point(0, 0);
+            this.btnReporteRFN1.Name = "btnReporteRFN1";
+            this.btnReporteRFN1.Size = new System.Drawing.Size(200, 35);
+            this.btnReporteRFN1.TabIndex = 0;
+            this.btnReporteRFN1.Text = "Recaudación y vencimientos";
+            this.btnReporteRFN1.UseVisualStyleBackColor = true;
+            this.btnReporteRFN1.Click += new System.EventHandler(this.btnReporteRFN1_Click);
+            // 
+            // btnAyuda
+            // 
+            this.btnAyuda.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnAyuda.FlatAppearance.BorderSize = 0;
+            this.btnAyuda.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnAyuda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAyuda.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAyuda.ForeColor = System.Drawing.Color.White;
+            this.btnAyuda.Location = new System.Drawing.Point(0, 289);
+            this.btnAyuda.Name = "btnAyuda";
+            this.btnAyuda.Size = new System.Drawing.Size(200, 35);
+            this.btnAyuda.TabIndex = 13;
+            this.btnAyuda.Text = "AYUDA";
+            this.btnAyuda.UseVisualStyleBackColor = true;
+            this.btnAyuda.Click += new System.EventHandler(this.btnAyuda_Click);
+            // 
+            // panelAyudaSubmenu
+            // 
+            this.panelAyudaSubmenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(92)))));
+            this.panelAyudaSubmenu.Controls.Add(this.btnManualUsuario);
+            this.panelAyudaSubmenu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelAyudaSubmenu.Location = new System.Drawing.Point(0, 324);
+            this.panelAyudaSubmenu.Name = "panelAyudaSubmenu";
+            this.panelAyudaSubmenu.Size = new System.Drawing.Size(200, 35);
+            this.panelAyudaSubmenu.TabIndex = 14;
+            this.panelAyudaSubmenu.Visible = false;
+            // 
+            // btnManualUsuario
+            // 
+            this.btnManualUsuario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnManualUsuario.FlatAppearance.BorderSize = 0;
+            this.btnManualUsuario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnManualUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManualUsuario.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnManualUsuario.ForeColor = System.Drawing.Color.White;
+            this.btnManualUsuario.Location = new System.Drawing.Point(0, 0);
+            this.btnManualUsuario.Name = "btnManualUsuario";
+            this.btnManualUsuario.Size = new System.Drawing.Size(200, 35);
+            this.btnManualUsuario.TabIndex = 0;
+            this.btnManualUsuario.Text = "Manual de usuario";
+            this.btnManualUsuario.UseVisualStyleBackColor = true;
+            this.btnManualUsuario.Click += new System.EventHandler(this.btnManualUsuario_Click);
             // 
             // pictureBox1
             // 
@@ -485,16 +648,15 @@
             this.panelContenedor.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContenedor.Location = new System.Drawing.Point(200, 43);
             this.panelContenedor.Name = "panelContenedor";
-            this.panelContenedor.Size = new System.Drawing.Size(837, 615);
+            this.panelContenedor.Size = new System.Drawing.Size(1119, 741);
             this.panelContenedor.TabIndex = 2;
-            this.panelContenedor.Paint += new System.Windows.Forms.PaintEventHandler(this.panelContenedor_Paint);
             // 
             // Menu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Maroon;
-            this.ClientSize = new System.Drawing.Size(1037, 658);
+            this.ClientSize = new System.Drawing.Size(1319, 784);
             this.Controls.Add(this.panelContenedor);
             this.Controls.Add(this.MenuVertical);
             this.Controls.Add(this.BarraTitulo);
@@ -507,8 +669,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnMaximizar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnMinimizar)).EndInit();
             this.MenuVertical.ResumeLayout(false);
-            this.panelUsuarioSubmenu.ResumeLayout(false);
             this.panelAdminSubmenu.ResumeLayout(false);
+            this.panelMaestroSubmenu.ResumeLayout(false);
+            this.panelUsuarioSubmenu.ResumeLayout(false);
+            this.panelMembresiaSubmenu.ResumeLayout(false);
+            this.panelInventarioSubmenu.ResumeLayout(false);
+            this.panelReportesSubmenu.ResumeLayout(false);
+            this.panelAyudaSubmenu.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
@@ -517,37 +684,42 @@
         #endregion
 
         private System.Windows.Forms.Panel BarraTitulo;
-        private System.Windows.Forms.Panel MenuVertical;
-        private System.Windows.Forms.Panel panelContenedor;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Panel panelAdminSubmenu;
-        private System.Windows.Forms.Button btnRestore;
-        private System.Windows.Forms.Button btnBackUp;
-        private System.Windows.Forms.Button btnPerfiles;
-        private System.Windows.Forms.Button btnUsuarios;
-        private System.Windows.Forms.Button btnAdmin;
-        private System.Windows.Forms.Button btnDigitoVerificador;
-        private System.Windows.Forms.Button btnBitacora;
-        private System.Windows.Forms.Panel panelUsuarioSubmenu;
-        private System.Windows.Forms.Button btnLogout;
-        private System.Windows.Forms.Button btnCambiarClave;
-        private System.Windows.Forms.Button btnReLogin;
-        private System.Windows.Forms.Button btnUsuario;
-        private System.Windows.Forms.Button btnMaestro;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.PictureBox btnMinimizar;
         private System.Windows.Forms.PictureBox btnCerrar;
         private System.Windows.Forms.PictureBox btnMaximizar;
+        private System.Windows.Forms.PictureBox btnMinimizar;
+        private System.Windows.Forms.Panel MenuVertical;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Panel panelContenedor;
+        private System.Windows.Forms.Button btnAdmin;
+        private System.Windows.Forms.Panel panelAdminSubmenu;
+        private System.Windows.Forms.Button btnUsuarios;
+        private System.Windows.Forms.Button btnPerfiles;
+        private System.Windows.Forms.Button btnDigitoVerificador;
+        private System.Windows.Forms.Button btnBitacora;
+        private System.Windows.Forms.Button btnBitacoraCambios;
+        private System.Windows.Forms.Button btnBackUp;
+        private System.Windows.Forms.Button btnRestore;
+        private System.Windows.Forms.Button btnMaestro;
+        private System.Windows.Forms.Panel panelMaestroSubmenu;
+        private System.Windows.Forms.Button btnRegistrarSocio;
+        private System.Windows.Forms.Button btnGestionInventario;
+        private System.Windows.Forms.Button btnUsuario;
+        private System.Windows.Forms.Panel panelUsuarioSubmenu;
+        private System.Windows.Forms.Button btnCambiarClave;
+        private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Button btnCambiarIdioma;
-        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.Button btnMembresias;
+        private System.Windows.Forms.Panel panelMembresiaSubmenu;
+        private System.Windows.Forms.Button btnRenovarMembresia;
+        private System.Windows.Forms.Button btnInventario;
+        private System.Windows.Forms.Panel panelInventarioSubmenu;
+        private System.Windows.Forms.Button btnAuditoriaInventario;
+        private System.Windows.Forms.Button btnReportes;
+        private System.Windows.Forms.Panel panelReportesSubmenu;
+        private System.Windows.Forms.Button btnReporteRFN1;
+        private System.Windows.Forms.Button btnReporteSocios;
+        private System.Windows.Forms.Button btnAyuda;
+        private System.Windows.Forms.Panel panelAyudaSubmenu;
+        private System.Windows.Forms.Button btnManualUsuario;
     }
 }
-

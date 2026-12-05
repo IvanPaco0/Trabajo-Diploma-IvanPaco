@@ -1,4 +1,5 @@
-﻿using BLL;
+﻿using _012IP_GUI;
+using BLL;
 using Servicios;
 using System;
 using System.Collections.Generic;
@@ -21,28 +22,28 @@ namespace GUI
             InitializeComponent();
             customMenu();
         }
+        private Panel[] Submenus => new[]
+        {
+            panelAdminSubmenu, panelMaestroSubmenu, panelUsuarioSubmenu, panelMembresiaSubmenu,
+            panelInventarioSubmenu, panelReportesSubmenu, panelAyudaSubmenu
+        };
+
         private void customMenu()
         {
-            panelAdminSubmenu.Visible = false;
-            panelUsuarioSubmenu.Visible = false;
-
+            esconderSubmenu();
         }
+
         private void esconderSubmenu()
         {
-            if (panelAdminSubmenu.Visible == true)
-                panelAdminSubmenu.Visible = false;
-            if (panelUsuarioSubmenu.Visible == true)
-                panelUsuarioSubmenu.Visible = false;
+            foreach (Panel submenu in Submenus)
+                submenu.Visible = false;
         }
+
         private void mostrarSubmenu(Panel submenu)
         {
-            if (submenu.Visible == false)
-            {
-                esconderSubmenu();
-                submenu.Visible = true;
-            }
-            else
-                submenu.Visible = false;
+            bool abrir = !submenu.Visible;
+            esconderSubmenu();
+            submenu.Visible = abrir;
         }
 
         private void btnAdmin_Click(object sender, EventArgs e)
@@ -55,31 +56,143 @@ namespace GUI
             mostrarSubmenu(panelUsuarioSubmenu);
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void btnMaestro_Click(object sender, EventArgs e)
         {
-
+            mostrarSubmenu(panelMaestroSubmenu);
         }
 
-        private void panelContenedor_Paint(object sender, PaintEventArgs e)
+        private void btnMembresias_Click(object sender, EventArgs e)
         {
+            mostrarSubmenu(panelMembresiaSubmenu);
+        }
 
+        private void btnReportes_Click(object sender, EventArgs e)
+        {
+            mostrarSubmenu(panelReportesSubmenu);
+        }
+
+        private void btnAyuda_Click(object sender, EventArgs e)
+        {
+            mostrarSubmenu(panelAyudaSubmenu);
+        }
+
+        private void btnReporteRFN1_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Renovar Membresia"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("InfMemSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmInformeMembresias frm = new _012IP_frmInformeMembresias();
+            frm.Show();
+        }
+
+        private void btnReporteSocios_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Renovar Membresia"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("InfMemSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmReporteSocios frm = new _012IP_frmReporteSocios();
+            frm.Show();
+        }
+
+        private void btnManualUsuario_Click(object sender, EventArgs e)
+        {
+            string carpeta = System.IO.Path.Combine(Application.StartupPath, "Ayuda");
+            string origen = System.IO.Path.Combine(carpeta,
+                "Ayuda_en_linea_" + LanguageManager.Instance.CodigoIdiomaActual + ".pdf");
+            if (!System.IO.File.Exists(origen))
+                origen = System.IO.Path.Combine(carpeta, "Ayuda_en_linea_es.pdf");
+
+            if (!System.IO.File.Exists(origen))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("ManualNoEncontrado"),
+                    LanguageManager.Instance.GetTraduction("MenuManualUsuario"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (SaveFileDialog dlg = new SaveFileDialog())
+            {
+                dlg.FileName = System.IO.Path.GetFileName(origen);
+                dlg.Filter = "PDF (*.pdf)|*.pdf";
+                dlg.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                if (dlg.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    System.IO.File.Copy(origen, dlg.FileName, true);
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dlg.FileName) { UseShellExecute = true });
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, LanguageManager.Instance.GetTraduction("MenuManualUsuario"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
         }
 
         private void Menu_Load(object sender, EventArgs e)
         {
+            AplicarPermisos();
             customMenu();
             LanguageManager.Instance.AgregarObservador(this);
             Actualizar(LanguageManager.Instance);
         }
 
-        private void btnAdmin_Click_1(object sender, EventArgs e)
+        private void AplicarPermisos()
         {
-            mostrarSubmenu(panelAdminSubmenu);
+            var usuario = SessionManager.Instance.UsuarioActual();
+            Func<string, bool> tiene = permiso => usuario != null && usuario.TienePermiso(permiso);
+
+            Mostrar(btnUsuarios, tiene("Ver Usuarios"));
+            Mostrar(btnPerfiles, tiene("Ver Perfiles"));
+            Mostrar(btnDigitoVerificador, tiene("Gestionar DigitoVerificadores"));
+            Mostrar(btnBitacora, tiene("Ver Bitacora"));
+            Mostrar(btnBackUp, tiene("Ver Respaldos"));
+            Mostrar(btnRestore, tiene("Ver Respaldos"));
+
+            Mostrar(btnRegistrarSocio, tiene("Renovar Membresia"));
+            Mostrar(btnGestionInventario, tiene("Gestionar Inventario"));
+            Mostrar(btnBitacoraCambios, tiene("Ver Bitacora Cambios"));
+
+            Mostrar(btnRenovarMembresia, tiene("Renovar Membresia"));
+
+            Mostrar(btnAuditoriaInventario, tiene("Auditar Inventario"));
+
+            Mostrar(btnReporteRFN1, tiene("Renovar Membresia"));
+            Mostrar(btnReporteSocios, tiene("Renovar Membresia"));
+
+            Mostrar(btnManualUsuario, true);
+
+            AjustarGrupo(btnAdmin, panelAdminSubmenu);
+            AjustarGrupo(btnMaestro, panelMaestroSubmenu);
+            AjustarGrupo(btnUsuario, panelUsuarioSubmenu);
+            AjustarGrupo(btnMembresias, panelMembresiaSubmenu);
+            AjustarGrupo(btnInventario, panelInventarioSubmenu);
+            AjustarGrupo(btnReportes, panelReportesSubmenu);
+            AjustarGrupo(btnAyuda, panelAyudaSubmenu);
         }
 
-        private void btnUsuario_Click_1(object sender, EventArgs e)
+        private void Mostrar(Control opcion, bool visible)
         {
-            mostrarSubmenu(panelUsuarioSubmenu);
+            opcion.Visible = visible;
+            opcion.Tag = visible;
+        }
+
+        private void AjustarGrupo(Button encabezado, Panel submenu)
+        {
+            int alto = 0;
+            foreach (Control c in submenu.Controls)
+                if (!(c.Tag is bool permitido) || permitido)
+                    alto += c.Height;
+            submenu.Height = alto;
+            encabezado.Visible = alto > 0;
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)
@@ -131,6 +244,19 @@ namespace GUI
             formBitacora.Show();
         }
 
+        private void btnBitacoraCambios_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Ver Bitacora Cambios"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("BitCamSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmBitacoraCambios frm = new _012IP_frmBitacoraCambios();
+            frm.Show();
+        }
+
         private void btnUsuarios_Click(object sender, EventArgs e)
         {
             if (!SessionManager.Instance.UsuarioActual().TienePermiso("Ver Usuarios"))
@@ -144,15 +270,6 @@ namespace GUI
             usuarios.Show();
         }
 
-        private void btnReLogin_Click(object sender, EventArgs e)
-        {
-            if(SessionManager.Instance != null )
-            {
-                MessageBox.Show(LanguageManager.Instance.GetTraduction("YaHaySesionActiva"), LanguageManager.Instance.GetTraduction("Informacion"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-       
         private void btnLogout_Click(object sender, EventArgs e)
         {
             string Decision = MessageBox.Show(LanguageManager.Instance.GetTraduction("menumsj1"), LanguageManager.Instance.GetTraduction("menumsj2"), MessageBoxButtons.YesNo).ToString();
@@ -169,9 +286,9 @@ namespace GUI
                 Login login = new Login();
                 login.Show();
             }
-            
+
         }
-        
+
 
         private void btnCambiarClave_Click(object sender, EventArgs e)
         {
@@ -182,12 +299,12 @@ namespace GUI
 
         private void btnPerfiles_Click(object sender, EventArgs e)
         {
-           
+
             if (!SessionManager.Instance.UsuarioActual().TienePermiso("Ver Perfiles"))
             {
                 MessageBox.Show("No tiene permisos para acceder a Gestión de Perfiles.",
                     "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                return; 
+                return;
             }
             frmGestionPerfiles gestionPerfiles = new frmGestionPerfiles();
             this.Hide();
@@ -245,21 +362,91 @@ namespace GUI
             frmReparacionDV.Show();
         }
 
+        private void btnRenovarMembresia_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Renovar Membresia"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("RenMemSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmRenovarMembresia frm = new _012IP_frmRenovarMembresia();
+            frm.Show();
+        }
+
+        private void btnRegistrarSocio_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            var frmGestionSocios = new _012IP_frmGestionSocios();
+            frmGestionSocios.Show();
+        }
+
+        private void btnInventario_Click(object sender, EventArgs e)
+        {
+            mostrarSubmenu(panelInventarioSubmenu);
+        }
+
+        private void btnGestionInventario_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Gestionar Inventario"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("InvSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmGestionInventario frm = new _012IP_frmGestionInventario();
+            frm.Show();
+        }
+
+        private void btnAuditoriaInventario_Click(object sender, EventArgs e)
+        {
+            if (!SessionManager.Instance.UsuarioActual().TienePermiso("Auditar Inventario"))
+            {
+                MessageBox.Show(LanguageManager.Instance.GetTraduction("AudSinPermiso"),
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            this.Hide();
+            _012IP_frmAuditoriaInventario frm = new _012IP_frmAuditoriaInventario();
+            frm.Show();
+        }
+
         public void Actualizar(LanguageManager lenguaje)
         {
-            btnAdmin.Text = LanguageManager.Instance.GetTraduction("btnAdmin");
-            btnUsuarios.Text = LanguageManager.Instance.GetTraduction("btnUsuarios");
-            btnPerfiles.Text = LanguageManager.Instance.GetTraduction("btnPerfiles");
-            btnBackUp.Text = LanguageManager.Instance.GetTraduction("btnBackUp");
-            btnRestore.Text = LanguageManager.Instance.GetTraduction("btnRestore");
-            btnBitacora.Text = LanguageManager.Instance.GetTraduction("btnBitacora");
-            btnDigitoVerificador.Text = LanguageManager.Instance.GetTraduction("btnDigitoVerificador");
-            btnMaestro.Text = LanguageManager.Instance.GetTraduction("btnMaestro");
-            btnUsuario.Text = LanguageManager.Instance.GetTraduction("btnUsuario");
-            btnReLogin.Text = LanguageManager.Instance.GetTraduction("btnReLogin");
-            btnCambiarClave.Text = LanguageManager.Instance.GetTraduction("btnCambiarClave");
-            btnLogout.Text = LanguageManager.Instance.GetTraduction("btnLogout");
-            btnCambiarIdioma.Text = LanguageManager.Instance.GetTraduction("btnCambiarIdioma");
+            Func<string, string> t = LanguageManager.Instance.GetTraduction;
+
+            btnAdmin.Text = t("btnAdmin");
+            btnUsuarios.Text = t("MenuGestionUsuarios");
+            btnPerfiles.Text = t("MenuGestionPerfiles");
+            btnDigitoVerificador.Text = t("MenuDigitosVerificadores");
+            btnBitacora.Text = t("MenuEventos");
+            btnBitacoraCambios.Text = t("MenuBitacoraCambios");
+            btnBackUp.Text = t("btnBackUp");
+            btnRestore.Text = t("btnRestore");
+
+            btnMaestro.Text = t("MenuGrupoMaestros");
+            btnRegistrarSocio.Text = t("MenuSocios");
+            btnGestionInventario.Text = t("MenuEjemplares");
+
+            btnUsuario.Text = t("MenuGrupoUsuario");
+            btnCambiarClave.Text = t("btnCambiarClave");
+            btnLogout.Text = t("btnLogout");
+            btnCambiarIdioma.Text = t("btnCambiarIdioma");
+
+            btnMembresias.Text = t("MenuGrupoMembresias");
+            btnRenovarMembresia.Text = t("RenMemTitulo");
+
+            btnInventario.Text = t("MenuGrupoInventario");
+            btnAuditoriaInventario.Text = t("InvMenuAuditoria");
+
+            btnReportes.Text = t("MenuGrupoReportes");
+            btnReporteRFN1.Text = t("MenuReporteRFN1");
+            btnReporteSocios.Text = t("MenuReporteSocios");
+
+            btnAyuda.Text = t("MenuGrupoAyuda");
+            btnManualUsuario.Text = t("MenuManualUsuario");
         }
     }
 }

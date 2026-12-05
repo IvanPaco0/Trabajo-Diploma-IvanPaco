@@ -1,0 +1,136 @@
+﻿using _012IP_BE;
+using _012IP_DAL;
+using BLL;
+using Servicios;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Transactions;
+
+namespace _012IP_BLL
+{
+    public class _012IP_SuscripcionBLL
+    {
+        private readonly _012IP_SuscripcionDAL suscripcionDAL;
+        private readonly BitacoraBLL bitacoraBLL;
+        private readonly _012IP_PagoBLL pagoBLL;
+        private readonly _012IP_ParametroBLL parametroBLL;
+
+        public _012IP_SuscripcionBLL()
+        {
+            suscripcionDAL = new _012IP_SuscripcionDAL();
+            bitacoraBLL = new BitacoraBLL();
+            pagoBLL = new _012IP_PagoBLL();
+            parametroBLL = new _012IP_ParametroBLL();
+        }
+
+      
+        public _012IP_SuscripcionBE _012IP_ObtenerSuscripcion(string dni)
+        {
+            if (string.IsNullOrWhiteSpace(dni))
+                throw new Exception(LanguageManager.Instance.GetTraduction("DNIRequerido"));
+
+            try
+            {
+                return suscripcionDAL._012IP_ObtenerSuscripcion(dni.Trim());
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(LanguageManager.Instance.GetTraduction("SuscBLLText4"), ex);
+            }
+        }
+
+        
+        public _012IP_SuscripcionBE _012IP_ConsultarSuscripcion(string dni)
+        {
+            if (string.IsNullOrWhiteSpace(dni))
+                throw new Exception(LanguageManager.Instance.GetTraduction("DNIRequerido"));
+
+            try
+            {
+                return suscripcionDAL._012IP_ObtenerSuscripcion(dni.Trim());
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(LanguageManager.Instance.GetTraduction("SuscBLLText4"), ex);
+            }
+        }
+
+       
+        /// <summary>Dias antes del vencimiento en que una membresia se considera "por vencer" (tabla Parametro).</summary>
+        public int _012IP_DiasAvisoVencimiento() => parametroBLL._012IP_DiasAvisoVencimiento();
+
+        public void _012IP_CalcularPeriodoRenovacion(_012IP_SuscripcionBE actual, int cantidadMeses, out DateTime fechaInicio, out DateTime fechaVencimiento)
+        {
+            DateTime hoy = DateTime.Today;
+
+            if (actual != null && actual.FechaVencimiento.Date >= hoy)
+                fechaInicio = actual.FechaVencimiento.Date.AddDays(1);
+            else
+                fechaInicio = hoy;
+
+            fechaVencimiento = fechaInicio.AddMonths(cantidadMeses > 0 ? cantidadMeses : 1);
+        }
+
+        public decimal _012IP_CalcularImporte(_012IP_MembresiaBE membresia, int cantidadMeses)
+        {
+            if (membresia == null) return 0;
+            return membresia.CostoMensual * cantidadMeses;
+        }
+
+        public _012IP_PagoBE _012IP_RenovarSuscripcion(_012IP_SocioBE socio, _012IP_MembresiaBE membresia, int cantidadMeses,
+            DateTime fechaInicio, DateTime fechaVencimiento, _012IP_MedioDePagoBE medioDePago, string? marcaTarjeta = null, string? ultimosDigitos = null)
+        {
+            if (socio == null || string.IsNullOrWhiteSpace(socio.DNI))
+                throw new Exception(LanguageManager.Instance.GetTraduction("DNIRequerido"));
+            if (membresia == null || membresia.IdMembresia <= 0)
+                throw new Exception(LanguageManager.Instance.GetTraduction("SuscBLLText2"));
+            if (cantidadMeses < 1 || cantidadMeses > parametroBLL._012IP_MaximoMesesPorPago() || fechaVencimiento.Date <= fechaInicio.Date)
+                throw new Exception(LanguageManager.Instance.GetTraduction("SuscBLLText3"));
+
+            string dni = socio.DNI.Trim();
+            decimal importe = _012IP_CalcularImporte(membresia, cantidadMeses);
+            try
+            {
+                _012IP_PagoBE pago;
+                using (var transaccion = new TransactionScope(TransactionScopeOption.Required,
+                    new TransactionOptions { IsolationLevel = IsolationLevel.ReadCommitted }))
+                {
+                    pago = pagoBLL._012IP_RegistrarPago(socio.IdSocio, membresia.IdMembresia, importe, medioDePago, marcaTarjeta, ultimosDigitos);
+
+                    string dvh = DigitoVerificador.CalcularDVH(
+                        dni + membresia.IdMembresia + fechaInicio.ToString("yyyy-MM-dd") + fechaVencimiento.ToString("yyyy-MM-dd") + "Activa");
+                    suscripcionDAL._012IP_ActualizarSuscripcion(dni, membresia.IdMembresia, fechaInicio, fechaVencimiento, dvh);
+
+                    Bitacora bitacora = new Bitacora();
+                    bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
+                    bitacora.Evento = $"Renovar membresía - DNI {dni} - {membresia.Nombre} - {cantidadMeses} mes(es) - vence {fechaVencimiento:dd/MM/yyyy}";
+                    bitacoraBLL.RegistrarEvento(bitacora);
+
+                    transaccion.Complete();
+                }
+                return pago;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(LanguageManager.Instance.GetTraduction("SuscBLLText5"), ex);
+            }
+        }
+    
+        public List<_012IP_VencimientoSocioBE> _012IP_ListarVencimientos(int diasAviso)
+        {
+            try
+            {
+                var todos = suscripcionDAL._012IP_ListarSuscripciones();
+                var lista = new List<_012IP_VencimientoSocioBE>();
+                foreach (var v in todos)
+                    if (v.DiasRestantes <= diasAviso) lista.Add(v);
+                return lista;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(LanguageManager.Instance.GetTraduction("InfMemError"), ex);
+            }
+        }
+    }
+}

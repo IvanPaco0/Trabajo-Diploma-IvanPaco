@@ -19,7 +19,11 @@ namespace BLL
         {
             try
             {
+                CatalogoEventos.Completar(unEvento);
                 unEvento.Fecha = DateTime.Now;
+                unEvento.Login = Recortar(unEvento.Login, 50);
+                unEvento.Modulo = Recortar(unEvento.Modulo, 50);
+                unEvento.Evento = Recortar(unEvento.Evento, 100);
                 string cadenaDVH = unEvento.Login + unEvento.Fecha.ToString("yyyy-MM-dd HH:mm:ss") + unEvento.Modulo + unEvento.Evento + unEvento.Criticidad.ToString();
 
                 DAL.RegistrarEvento(unEvento, DigitoVerificador.CalcularDVH(cadenaDVH));
@@ -32,6 +36,12 @@ namespace BLL
         }
 
 
+        private static string Recortar(string texto, int largo)
+        {
+            texto = texto ?? string.Empty;
+            return texto.Length <= largo ? texto : texto.Substring(0, largo - 3) + "...";
+        }
+
         public List<Bitacora> FiltrarEventos(string nombre, string apellido, string login, string modulo, string evento, DateTime desde, DateTime hasta, int? criticidad)
         {
             try
@@ -39,7 +49,7 @@ namespace BLL
                 if (desde > hasta)
                     throw new Exception(LanguageManager.Instance.GetTraduction("BitBlltext2"));
 
-                if (modulo == "Todos") modulo = null;
+                if (modulo == CatalogoEventos.Todos) modulo = null;
 
                 return DAL.FiltrarEventos(nombre, apellido, login, modulo, evento, desde, hasta, criticidad);
             }

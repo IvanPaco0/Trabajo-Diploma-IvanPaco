@@ -40,6 +40,8 @@ namespace BLL
                 {
                     if (usuarioBE.Bloqueado) return LoginResultado.Bloqueado;
 
+                    if (!usuarioBE.Activo) return LoginResultado.Inactivo;
+
                     if (usuarioBE.Password != Encriptador.GetHash256(contraseña))
                     {
                         usuarioDAL.SumarIntentoFallido(usuarioBE);
@@ -47,8 +49,26 @@ namespace BLL
                         if (usuarioDAL.ObtenerIntentosFallidos(usuarioBE.DNI) >= 3)
                         {
                             usuarioDAL.BloquearUsuario(usuarioBE.Username);
+                            try
+                            {
+                                bitacoraBLL.RegistrarEvento(new Bitacora
+                                {
+                                    Login = usuarioBE.Username,
+                                    Evento = "Bloquear usuario - 3 intentos fallidos",
+                                });
+                            }
+                            catch { }
                             return LoginResultado.Bloqueado;
                         }
+                        try
+                        {
+                            bitacoraBLL.RegistrarEvento(new Bitacora
+                            {
+                                Login = usuarioBE.Username,
+                                Evento = "Login fallido - contraseña incorrecta",
+                            });
+                        }
+                        catch { }
                         return LoginResultado.ContraseñaIncorrecta;
                     }
                     else
@@ -85,9 +105,7 @@ namespace BLL
 
                 SessionManager.Instance.Desloguear();
 
-                bitacora.Modulo = "Usuarios";
-                bitacora.Evento = "Desloguear usuario";
-                bitacora.Criticidad = 1;
+                bitacora.Evento = "Logout";
                 bitacoraBLL.RegistrarEvento(bitacora);
             }
             catch (Exception ex)
@@ -118,9 +136,7 @@ namespace BLL
                     digitoVerificadorBLL.RecalcularDVV_Usuario();
                     Bitacora bitacora = new Bitacora();
                     bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
-                    bitacora.Modulo = "Usuarios";
-                    bitacora.Evento = "Crear usuario exitoso";
-                    bitacora.Criticidad = 1;
+                    bitacora.Evento = "Crear usuario";
                     bitacoraBLL.RegistrarEvento(bitacora);
                 }
                 else
@@ -163,9 +179,7 @@ namespace BLL
 
                     Bitacora bitacora = new Bitacora();
                     bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
-                    bitacora.Modulo = "Usuarios";
-                    bitacora.Evento = "Eliminar Usuario (Baja lógica) exitoso";
-                    bitacora.Criticidad = 1;
+                    bitacora.Evento = "Baja lógica de usuario";
                     bitacoraBLL.RegistrarEvento(bitacora);
                 }
                 else
@@ -175,9 +189,7 @@ namespace BLL
                     digitoVerificadorBLL.RecalcularDVV_Usuario();
                     Bitacora bitacora = new Bitacora();
                     bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
-                    bitacora.Modulo = "Usuarios";
-                    bitacora.Evento = "Activar Usuario (Baja lógica) exitoso";
-                    bitacora.Criticidad = 1;
+                    bitacora.Evento = "Reactivar usuario";
                     bitacoraBLL.RegistrarEvento(bitacora);
                 }
             }
@@ -203,9 +215,7 @@ namespace BLL
                 digitoVerificadorBLL.RecalcularDVV_Usuario();
                 Bitacora bitacora = new Bitacora();
                 bitacora.Login = usuario;
-                bitacora.Modulo = "Usuarios";
-                bitacora.Evento = "Cambiar Clave exitoso";
-                bitacora.Criticidad = 1;
+                bitacora.Evento = "Cambiar clave";
                 bitacoraBLL.RegistrarEvento(bitacora);
 
                 return LoginResultado.Valido;
@@ -233,9 +243,7 @@ namespace BLL
                     digitoVerificadorBLL.RecalcularDVV_Usuario();
                     Bitacora bitacora = new Bitacora();
                     bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
-                    bitacora.Modulo = "Usuarios";
-                    bitacora.Evento = "Modificar Usuario exitoso";
-                    bitacora.Criticidad = 1;
+                    bitacora.Evento = "Modificar usuario";
                     bitacoraBLL.RegistrarEvento(bitacora);
                 }
             }
@@ -256,9 +264,7 @@ namespace BLL
                     digitoVerificadorBLL.RecalcularDVV_Usuario();
                     Bitacora bitacora = new Bitacora();
                     bitacora.Login = SessionManager.Instance.UsuarioActual().Username;
-                    bitacora.Modulo = "Usuarios";
-                    bitacora.Evento = "Desbloquear Usuario exitoso";
-                    bitacora.Criticidad = 1;
+                    bitacora.Evento = "Desbloquear usuario";
                     bitacoraBLL.RegistrarEvento(bitacora);
                 }
                 else
@@ -270,6 +276,20 @@ namespace BLL
             {
                 throw ex;
             }
+        }
+
+        public List<Usuario> FiltrarUsuarios(List<Usuario> usuarios, string texto)
+        {
+            if (usuarios == null) return new List<Usuario>();
+            string[] palabras = (texto ?? "").Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+            if (palabras.Length == 0) return usuarios;
+
+            return usuarios.Where(u => palabras.All(p =>
+                    (u.DNI ?? "").StartsWith(p, StringComparison.OrdinalIgnoreCase)
+                 || (u.Nombre ?? "").IndexOf(p, StringComparison.OrdinalIgnoreCase) >= 0
+                 || (u.Apellido ?? "").IndexOf(p, StringComparison.OrdinalIgnoreCase) >= 0
+                 || (u.Username ?? "").IndexOf(p, StringComparison.OrdinalIgnoreCase) >= 0))
+                .ToList();
         }
 
         public List<Usuario> ListarTodosUsuarios() => usuarioDAL.ListarTodosLosUsuarios();

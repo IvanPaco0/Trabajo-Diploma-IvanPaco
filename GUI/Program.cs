@@ -1,4 +1,6 @@
-﻿using Servicios;
+﻿using _012IP_BE;
+using _012IP_GUI;
+using Servicios;
 using System;
 using System.Collections.Generic;
 using System.Linq;

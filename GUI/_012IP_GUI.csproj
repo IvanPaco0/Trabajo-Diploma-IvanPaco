@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -229,6 +229,64 @@
     <Compile Include="Usuarios.Designer.cs">
       <DependentUpon>Usuarios.cs</DependentUpon>
     </Compile>
+    <Compile Include="_012IP_frmAuditoriaInventar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmAuditoriaInventar.Designer.cs">
+      <DependentUpon>_012IP_frmAuditoriaInventar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmGestionInventario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmGestionInventario.Designer.cs">
+      <DependentUpon>_012IP_frmGestionInventario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmInformeMembresias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmInformeMembresias.Designer.cs">
+      <DependentUpon>_012IP_frmInformeMembresias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmBitacoraCambios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmBitacoraCambios.Designer.cs">
+      <DependentUpon>_012IP_frmBitacoraCambios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmInformeInventario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmGestionSocios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmGestionSocios.Designer.cs">
+      <DependentUpon>_012IP_frmGestionSocios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmReporteSocios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmReporteSocios.Designer.cs">
+      <DependentUpon>_012IP_frmReporteSocios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmRegistrarPago.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmRegistrarPago.Designer.cs">
+      <SubType>Form</SubType>
+      <DependentUpon>_012IP_frmRegistrarPago.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmRegistrarSocio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmRegistrarSocio.Designer.cs">
+      <DependentUpon>_012IP_frmRegistrarSocio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_012IP_frmRenovarMembresia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_012IP_frmRenovarMembresia.Designer.cs">
+      <DependentUpon>_012IP_frmRenovarMembresia.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="CambiarIdioma.resx">
       <DependentUpon>CambiarIdioma.cs</DependentUpon>
     </EmbeddedResource>
@@ -294,22 +352,31 @@
     <None Include="Resources\Alejandria2.png" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BE\BE.csproj">
+    <ProjectReference Include="..\BE\_012IP_BE.csproj">
       <Project>{e31fb921-b111-4774-88e1-da47a20afddd}</Project>
-      <Name>BE</Name>
+      <Name>_012IP_BE</Name>
     </ProjectReference>
-    <ProjectReference Include="..\BLL\BLL.csproj">
+    <ProjectReference Include="..\BLL\_012IP_BLL.csproj">
       <Project>{4d6b9335-2b53-4404-9c9f-ed2fdc1f5986}</Project>
-      <Name>BLL</Name>
+      <Name>_012IP_BLL</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Servicios\Servicios.csproj">
+    <ProjectReference Include="..\Servicios\_012IP_Security and Services.csproj">
       <Project>{dd2e21f0-0e76-40dd-8d8b-91252b7c0cc8}</Project>
-      <Name>Servicios</Name>
+      <Name>_012IP_Security and Services</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\OjoAbierto.png" />
     <Content Include="Resources\OjoCerrado.png" />
+    <Content Include="Ayuda\Ayuda_en_linea_es.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Ayuda\Ayuda_en_linea_en.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Ayuda\Ayuda_en_linea_ja.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
