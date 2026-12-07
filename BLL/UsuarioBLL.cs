@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 
 namespace BLL
 {
@@ -144,9 +143,9 @@ namespace BLL
                     throw new Exception(LanguageManager.Instance.GetTraduction("UserBLLText3"));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
 

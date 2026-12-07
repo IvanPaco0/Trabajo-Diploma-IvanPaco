@@ -3,7 +3,6 @@ using Microsoft.Data.SqlClient;
 using Servicios;
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 
 namespace DAL
 {
@@ -263,7 +262,7 @@ namespace DAL
                 _sqlserver.Open();
                 _sqlcommand.ExecuteNonQuery();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            catch (Exception) { throw; }
             finally
             {
                 _sqlcommand.Parameters.Clear();

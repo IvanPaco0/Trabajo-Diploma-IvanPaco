@@ -130,11 +130,39 @@ namespace GUI
 
             if (componenteRaiz != null)
             {
-                _bll.ArmarArbolEstructural(componenteRaiz, treeView1.Nodes);
+                ArmarArbolEstructural(componenteRaiz, treeView1.Nodes);
                 treeView1.ExpandAll();
             }
 
             treeView1.EndUpdate();
+        }
+
+        private void ArmarArbolEstructural(Familia nodoActual, TreeNodeCollection nodosUI)
+        {
+            var nuevoNodo = new TreeNode(nodoActual.Nombre)
+            {
+                Tag = nodoActual,
+                ImageIndex = nodoActual.EsRol ? 0 : 1
+            };
+
+            nodosUI.Add(nuevoNodo);
+
+            foreach (var hijo in nodoActual.ListaHijos)
+            {
+                if (hijo is Familia subFamilia)
+                {
+                    ArmarArbolEstructural(subFamilia, nuevoNodo.Nodes);
+                }
+                else if (hijo is PermisoSimple permiso)
+                {
+                    var nodoHoja = new TreeNode(permiso.Nombre)
+                    {
+                        Tag = permiso,
+                        ImageIndex = 2
+                    };
+                    nuevoNodo.Nodes.Add(nodoHoja);
+                }
+            }
         }
 
 

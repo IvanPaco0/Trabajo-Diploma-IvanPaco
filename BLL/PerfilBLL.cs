@@ -5,7 +5,6 @@ using Servicios.Patron_Memento;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 
 namespace BLL
 {
@@ -470,33 +469,6 @@ namespace BLL
             catch { }
         }
 
-        public void ArmarArbolEstructural(Familia nodoActual, TreeNodeCollection nodosUI)
-        {
-            var nuevoNodo = new TreeNode(nodoActual.Nombre)
-            {
-                Tag = nodoActual,
-                ImageIndex = nodoActual.EsRol ? 0 : 1
-            };
-
-            nodosUI.Add(nuevoNodo);
-
-            foreach (var hijo in nodoActual.ListaHijos)
-            {
-                if (hijo is Familia subFamilia)
-                {
-                    ArmarArbolEstructural(subFamilia, nuevoNodo.Nodes);
-                }
-                else if (hijo is PermisoSimple permiso)
-                {
-                    var nodoHoja = new TreeNode(permiso.Nombre)
-                    {
-                        Tag = permiso,
-                        ImageIndex = 2
-                    };
-                    nuevoNodo.Nodes.Add(nodoHoja);
-                }
-            }
-        }
         public void DeshacerTransaccion(MementoTransaccion memento)
         {
             List<string> nomHijo = new();
