@@ -69,11 +69,11 @@
     <Compile Include="FormBitacora.Designer.cs">
       <DependentUpon>FormBitacora.cs</DependentUpon>
     </Compile>
-    <Compile Include="CambiarContraseña.cs">
+    <Compile Include="CambiarContrasena.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="CambiarContraseña.Designer.cs">
-      <DependentUpon>CambiarContraseña.cs</DependentUpon>
+    <Compile Include="CambiarContrasena.Designer.cs">
+      <DependentUpon>CambiarContrasena.cs</DependentUpon>
     </Compile>
     <Compile Include="FormRestore.cs">
       <SubType>Form</SubType>
@@ -188,8 +188,8 @@
       <DependentUpon>FormBitacora.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="CambiarContraseña.resx">
-      <DependentUpon>CambiarContraseña.cs</DependentUpon>
+    <EmbeddedResource Include="CambiarContrasena.resx">
+      <DependentUpon>CambiarContrasena.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormRestore.resx">
       <DependentUpon>FormRestore.cs</DependentUpon>
